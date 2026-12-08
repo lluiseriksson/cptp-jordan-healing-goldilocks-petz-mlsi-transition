@@ -90,7 +90,7 @@ def make_fig1():
         ax2.axvline(fv, color="#888888", lw=0.75, ls=":", alpha=0.7)
         ax2.text(fv, -0.26 + (0.08 if name == "WY" else 0.0), name, ha="center", va="bottom", fontsize=7.6, color="#444444")
 
-    ax2.set_xlim(-0.515, 0.015)
+    ax2.set_xlim(-0.538, 0.038)
     ax2.set_ylim(-0.28, 1.98)
     ax2.set_xlabel(r"Petz second derivative $f''(1) \in [-\frac{1}{2}, 0]$")
     ax2.set_ylabel(r"Asymptotic curvature $\kappa_f(\infty)/\gamma$")

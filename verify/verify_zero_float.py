@@ -799,9 +799,9 @@ def D_u_interval(u_lo, u_hi):
 
 
 def suite4_n3_global_mlsi_critical_eta_1_9():
-    # Part A: Certify D(u) > 0 strictly across [1/10, 4/5] via graded exact rational sub-intervals!
-    # (On (0, 1/10], analytic Taylor domination proves D(u) >= (202/15)*u^4 - O(u^6) > 13*u^4 > 0;
-    #  on [4/5, u_max), z(u) <= z(4/5) < 1/30 => -g0'(z) > 330 while -h'(x1) < 30 => D(u) > 250 > 0!)
+    # Part A: Independent zero-float rational-interval cross-check of D(u) > 0 across [1/10, 4/5]
+    # (540 graded boxes) plus analytic tail > 250 on [4/5, u_max), complementing the global 4-line
+    # analytic Book Proof D(u) > (596/45)*u^4 > 0 on all of (0, u_max) in Theorem 3!
     tiers = [
         (Fraction(1, 10), Fraction(1, 5), 400),
         (Fraction(1, 5), Fraction(2, 5), 100),

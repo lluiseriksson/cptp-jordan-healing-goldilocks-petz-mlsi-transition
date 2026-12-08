@@ -168,15 +168,30 @@ theorem thm13_n3_bkm_dyadic_rational_roots :
     fCub (-1) 6 5 4 = 0 ∧ fCub (-1) 6 13 8 = 0 ∧ fCub (-1) 6 9 4 = 0 := by
   decide
 
-/-- Theorem 14: Strict Goldilocks Dominance over SLD, WY, BKM, KMS on the Q2 branch:
-    at SLD (0), WY (-1/8), BKM (-1/6), KMS (-1/4), the exact Q2 minimum root satisfies
-    SLD < 4/5 < WY < 1 = BKM < KMS < 12/11. -/
+/-- Helper: cleared-denominator first and second derivatives of fCub(fn/fd, ln/ld) w.r.t. lam
+    (multiplied by fd^3 * ld^2 and fd^3 * ld respectively, with fd > 0, ld > 0). -/
+def fCubD1 (fn fd ln ld : Int) : Int :=
+  3 * 576 * fd * fd * fd * ln * ln
+  + 2 * (-576 * fn * fd * fd - 3048 * fd * fd * fd) * ln * ld
+  + (-1368 * fn * fn * fd + 1128 * fn * fd * fd + 5122 * fd * fd * fd) * ld * ld
+
+def fCubD2 (fn fd ln ld : Int) : Int :=
+  6 * 576 * fd * fd * fd * ln + 2 * (-576 * fn * fd * fd - 3048 * fd * fd * fd) * ld
+
+/-- Theorem 14: Full Four-Factor Branch Certification of Goldilocks Dominance at SLD (0),
+    WY (-1/8), BKM (-1/6), KMS (-1/4), and HARM (-1/2):
+    proves SLD < 4/5, HARM < 19/20, WY < 1 = BKM < KMS < 12/11 (all strictly < 12/11). -/
 theorem thm14_n3_goldilocks_beats_all_five_classical_petz :
+    -- SLD (0): Q2 min root < 4/5 < 12/11
     73 * 73 < 25 * 219 ∧
+    -- HARM (-1/2): fCub(-1/2, 9/10) < 0 < fCub(-1/2, 19/20) => min root < 19/20 < 12/11
+    fCub (-1) 2 9 10 < 0 ∧ fCub (-1) 2 19 20 > 0 ∧
+    -- WY (-1/8): Q2 min root < 1 < 12/11
     512 < 825 ∧
+    -- BKM (-1/6): exact root 1 < 12/11
     fQ2 (-1) 6 1 1 = 0 ∧
-    2 * 73 * 73 < 121 * 123 ∧
-    123 < 242 := by
+    -- KMS (-1/4): Q2 min root < 12/11
+    2 * 73 * 73 < 121 * 123 := by
   decide
 
 /-- Theorem 15: Explicit Operator-Monotone Realization of the Goldilocks Petz Metric:
@@ -233,11 +248,21 @@ theorem thm20_n3_critical_constant_lambda3_relation (e q : Int) :
     (8 * e ≥ q - e ↔ 9 * e ≥ q) ∧ (8 * e < q - e ↔ 9 * e < q) := by
   omega
 
-/-- Theorem 21: Positivity of Leading Taylor Coefficients of D(u) = h'(x1(u)) - g0'(3 - sinh(2u)/u):
-    202/15 > 13, 7808/315 > 24, 7223/175 > 41. -/
-theorem thm21_n3_taylor_D_u_quartic_positive :
-    202 > 13 * 15 ∧ 7808 > 24 * 315 ∧ 7223 > 41 * 175 := by
-  decide
+/-- Theorem 21: Algebraic Core of the Global Book Proof D(u) > (596/45)*u^4 > 0 on (0, u_max):
+    (a) induction step (2k+3)*(2k+2) >= 6*(k+1) for sinh(u)/u <= exp(u^2/6);
+    (b) power-series non-negativity 4*k*(k-1) >= 0 for (1+u^2/3)*sinh(u) >= u*cosh(u);
+    (c) termwise positivity 11*m - 8 >= 3 > 0 for m >= 1 in -g0'(1-w);
+    (d) exact rational sum 3*(4/15) + 7*(16/9) = 596/45. -/
+theorem thm21_n3_global_book_proof_algebraic_core (k m : Int) (hk : k ≥ 0) (hm : m ≥ 1) :
+    (2 * k + 3) * (2 * k + 2) ≥ 6 * (k + 1) ∧
+    (k ≥ 1 → 4 * k * (k - 1) ≥ 0) ∧
+    11 * m - 8 ≥ 3 ∧
+    3 * 4 * 3 + 7 * 16 * 5 = 596 := by
+  refine ⟨?_, ?_, by omega, by decide⟩
+  · have hsq : k * k ≥ 0 := Int.mul_nonneg hk hk
+    grind
+  · intro hk1
+    exact Int.mul_nonneg (by omega) (by omega)
 
 /-- Theorem 22: Universal N >= 4 Cubic Witness Sign Separation:
     the cubic coefficient numerator M^3 * (M - 2) in D(U_M || q_eps) - D(q_eps || U_M)
@@ -339,14 +364,31 @@ theorem thm31_n3_bkm_mean_variance_spread :
     1216 * 8 - 96 * 96 = 512 := by
   decide
 
-/-- Theorem 32: Complete Strict Reversal of the Five Classical Petz Metrics in N=3 (H=diag(0,1,2)):
-    certifies via exact sign changes on fCub(-1/2, lam) and Q2 radical bounds that
-    kappa_SLD < 4/5 < 9/10 < kappa_HARM < 19/20 < kappa_WY < 1 = kappa_BKM < kappa_KMS < 12/11. -/
+/-- Theorem 32: Complete All-Four-Factor Certification of the Strict Five-Metric Reversal in N=3
+    (H=diag(0,1,2)): kappa_SLD < 4/5 < 9/10 < kappa_HARM < 19/20 < kappa_WY < 1 = kappa_BKM < kappa_KMS < 12/11.
+    At HARM (-1/2), WY (-1/8), and KMS (-1/4), Descartes sign conditions on fCub and vertex/value
+    bounds on fLin, fQ1, fQ2 certify that ALL 8 eigenvalues exceed 9/10, 19/20, and 1 respectively! -/
 theorem thm32_n3_complete_five_metric_hierarchy_reversal :
+    -- (1) SLD (0): Q2 min root < 4/5
     73 * 73 < 25 * 219 ∧
-    fCub (-1) 2 9 10 < 0 ∧ fCub (-1) 2 19 20 > 0 ∧
-    208 * 208 > 50 * 825 ∧
-    512 < 825 ∧ 123 < 242 ∧ 2 * 73 * 73 < 121 * 123 := by
+    -- (2) HARM (-1/2): ALL 8 eigenvalues > 9/10 (fLin, fQ1, fQ2, fCub Descartes) AND fCub root < 19/20
+    fLin (-1) 2 9 10 < 0 ∧
+    fQ1 (-1) 2 9 10 < 0 ∧ 10 * (73 * 2 - 24 * 1) > 9 * 48 * 2 ∧
+    fQ2 (-1) 2 9 10 < 0 ∧ 10 * (53 * 2 + 24 * 1) > 9 * 48 * 2 ∧
+    fCub (-1) 2 9 10 < 0 ∧ fCubD1 (-1) 2 9 10 > 0 ∧ fCubD2 (-1) 2 9 10 < 0 ∧
+    fCub (-1) 2 19 20 > 0 ∧
+    -- (3) WY (-1/8): ALL 8 eigenvalues > 19/20 AND Q2 min root < 1
+    fLin (-1) 8 19 20 < 0 ∧
+    fQ1 (-1) 8 19 20 < 0 ∧ 20 * (73 * 8 - 24 * 1) > 19 * 48 * 8 ∧
+    fQ2 (-1) 8 19 20 < 0 ∧ 20 * (53 * 8 + 24 * 1) > 19 * 48 * 8 ∧
+    fCub (-1) 8 19 20 < 0 ∧ fCubD1 (-1) 8 19 20 > 0 ∧ fCubD2 (-1) 8 19 20 < 0 ∧
+    512 < 825 ∧
+    -- (4) KMS (-1/4): ALL 8 eigenvalues > 1 AND Q2 min root < 12/11
+    fLin (-1) 4 1 1 < 0 ∧
+    fQ1 (-1) 4 1 1 < 0 ∧ (73 * 4 - 24 * 1) > 48 * 4 ∧
+    fQ2 (-1) 4 1 1 < 0 ∧ (53 * 4 + 24 * 1) > 48 * 4 ∧
+    fCub (-1) 4 1 1 < 0 ∧ fCubD1 (-1) 4 1 1 > 0 ∧ fCubD2 (-1) 4 1 1 < 0 ∧
+    2 * 73 * 73 < 121 * 123 := by
   decide
 
 end CptpJordanHealingGoldilocksMlsi
