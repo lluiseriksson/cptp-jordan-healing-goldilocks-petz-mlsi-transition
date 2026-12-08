@@ -1,0 +1,18 @@
+# Exact CPTP Jordan-Anomaly Cancellation, Second-Order Fréchet–Petz Affine Curvature with Rational Goldilocks Metric Inversion, and the Exact $N=2$/$N=3$/$N\ge 4$ Mixed-Target Global MLSI Phase Transition
+
+**AIRR Research Record:** [`ARR-2026-3DZBMDE76W9P1ADE`](https://airr.science/papers/ARR-2026-3DZBMDE76W9P1ADE/)  
+**Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
+**License:** MIT
+
+## Main Results
+
+1. **Theorem 1 (Universal Physical CPTP Jordan-Anomaly Cancellation & Cone Obstruction):** Within the $SU(N-1)$-invariant physical Lindblad cone combining $N$-level thermal amplitude damping/pumping ($\gamma_\downarrow, \gamma_\uparrow \ge 0$), selective target dephasing ($w_{\mathrm{d}}$), and orthogonal-subspace depolarizing ($w_\perp$), downward damping and upward pumping share the identical Jordan-shifted operator $H_\infty = \gamma\operatorname{diag}(\frac{N}{2}, \frac{N}{4}, \frac{1}{2})$. The unique dimension- and temperature-independent point $(w_{\mathrm{d}}, w_\perp) = (\frac{1}{2}, \frac{1}{2})$ restores exact isotropy $H_\infty = \frac{N}{2}\gamma I_{\mathcal{H}_0}$ and annihilates $S_{\mathrm{Jordan}} \equiv 0$ for every $N \ge 2$ and every symmetric Petz monotone metric $f \in \mathcal{F}_{\mathrm{Petz}}$. Without orthogonal-subspace mixing ($w_\perp = 0$), Jordan cancellation is strictly obstructed for every $N \ge 3$.
+2. **Theorem 2 (Second-Order Fréchet–Petz Affine Curvature Law & Exact Rational Goldilocks Optimum):** For any Jordan-healed Lindbladian, $\lim_{|\Omega|\to\infty}\operatorname{Curv}_f(\mathcal{L}^*, \Omega) = C_0 + f''(1)C_1$ is strictly affine in $f''(1) \in [-\frac{1}{2}, 0]$. In $N=3, H=\operatorname{diag}(0,1,2)$, BKM yields the purely dyadic rational spectrum $\{1, \frac{5}{4}, \frac{5}{4}, \frac{11}{8}, \frac{13}{8}, \frac{13}{8}, \frac{13}{8}, \frac{9}{4}\}$, the $N=2$ Petz hierarchy completely reverses, and the global maximum over all $f \in \mathcal{F}_{\mathrm{Petz}}$ is the exact interior rational Goldilocks point $(f''(1)^*, \kappa_*) = (-\frac{23}{66}, \frac{12}{11})$ realized by $f_*(x) = \frac{10}{33}\frac{1+x}{2} + \frac{23}{33}\frac{2x}{1+x}$. At $H=\operatorname{diag}(0,1,10)$, $\kappa_{\mathrm{SLD}}(\infty) \approx -0.1777 < 0$ while $\kappa_{\mathrm{BKM}} \approx +0.1741$, $\kappa_{\mathrm{KMS}} \approx +0.3414$, and $\kappa_* \approx +0.5851$ remain strictly positive.
+3. **Theorem 3 (Exact Three-Regime Mixed-Target Global MLSI Phase Diagram):** For driven mixed-target reset $\tau_0 = (1-\eta)\frac{I_N}{N} + \eta|\psi\rangle\langle\psi|$, operator concavity of $\ln$ reduces global MLSI over all $\rho \in \mathcal{D}_+(\mathbb{C}^N)$ to three exact regimes: $N=2$ ($\Lambda_2=0, \eta_c(2)=0$), $N=3$ (exact second-order Landau bifurcation at $\eta_c(3) = \frac{1}{9}, \Lambda_3 = \frac{1}{8}$), and $N \ge 4$ ($\Lambda_N = +\infty, \eta_c(N) = 1$, strict sub-local separation for every $\eta \in [0, 1)$).
+4. **Theorem 4 (Codimension-2 Stability Window & $N=4$ Benchmark):** Quantifies the $O(1/|\Omega|)$ healing window around $(\frac{1}{2}, \frac{1}{2})$ and certifies $N=4$ Harmonic-below-SLD inversion.
+
+## Verification Layers
+
+- **Layer 1 (Lean 4.36.0, `Init`-only):** `lean -DwarningAsError=true lean/CptpJordanHealingGoldilocksMlsi.lean` — 32/32 substantive theorems, 0 `sorry`, 0 warnings, 0 Mathlib, 0 `Classical.choice`.
+- **Layer 2 (Zero-Float Exact $\mathbb{Q}(i)$):** `python verify/verify_zero_float.py` — 6/6 PASS, `ZERO_FLOAT_AST_CLEAN`, `master_sha256 = 3b3421c1f561ce9c6987e017c71d746dc77be73614d433951b92864562e40b86`.
+- **Layer 3 (Tests, Benchmarks, Figures & Paper):** `pytest -q tests/test_c30.py`, `scripts/reproduce_numerics.py`, `scripts/generate_figures.py`, `paper/paper.tex`, `paper/paper.pdf`.

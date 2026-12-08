@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Curv}{\operatorname{Curv}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\FPetz}{\mathcal{F}_{\mathrm{Petz}}}
+
+\title{\textbf{Exact CPTP Jordan-Anomaly Cancellation, Second-Order Fr\'echet--Petz Affine Curvature with Rational Goldilocks Metric Inversion, and the Exact $N=2$/$N=3$/$N\ge 4$ Mixed-Target Global MLSI Phase Transition for Driven Lindblad Semigroups}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Driven non-unital Lindblad semigroups in dimension $N\ge 3$ suffer a universal linear collapse of entropic Ricci curvature $\kappa_f(\Omega)\sim -c|\Omega|\to -\infty$ whenever their asymptotic Fr\'echet--Jordan symmetrized generator $H_\infty$ is anisotropic, while the global modified logarithmic Sobolev inequality (MLSI) for mixed targets exhibits an unexplored dimensional threshold beyond the pure-state boundary. We resolve both open problems completely across all finite dimensions $N\ge 2$ and all symmetric Petz monotone metrics $f\in\FPetz$. First (\textbf{Theorem~1}), within the $SU(N-1)$-invariant physical Lindblad cone combining $N$-level thermal amplitude damping/pumping ($\gamma_\downarrow,\gamma_\uparrow\ge 0$, $\gamma=\gamma_\downarrow+\gamma_\uparrow>0$), selective target dephasing ($w_{\mathrm{d}}$), and orthogonal-subspace depolarizing ($w_\perp$), we prove that downward damping and upward pumping share the identical Jordan-shifted operator $H_\infty=\gamma\diag(\frac{N}{2},\frac{N}{4},\frac{1}{2})$ on $V_{\mathrm{rad}}\oplus V_{\mathrm{cross}}\oplus V_{\perp,0}$, so that the \emph{unique} codimension-2 point $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$---independent of both dimension $N\ge 2$ and thermal bias $\gamma_\downarrow/\gamma_\uparrow$---restores exact isotropy $H_\infty=\frac{N}{2}\gamma I_{\mathcal{H}_0}$ and annihilates the linear Jordan anomaly $S_{\mathrm{Jordan}}\equiv 0$ for every $f\in\FPetz$. Conversely, without orthogonal-subspace mixing ($w_\perp=0$), Jordan cancellation is strictly obstructed for every $N\ge 3$. Second (\textbf{Theorem~2}), expanding $J_{\frac{1}{N}I_N+\delta,f}^{-1}$ to second order yields the universal affine asymptotic curvature law $\lim_{|\Omega|\to\infty}\Curv_f(\mathcal{L}_{\mathrm{heal}}^*,\Omega)=C_0+f''(1)C_1$, making $\kappa_f(\infty)$ a concave function of $f''(1)\in[-\frac{1}{2},0]$. For the canonical $N=3$, $H=\diag(0,1,2)$ benchmark, the BKM spectrum is purely dyadic rational $\{1,\frac{5}{4},\frac{5}{4},\frac{11}{8},\frac{13}{8},\frac{13}{8},\frac{13}{8},\frac{9}{4}\}$, the $N=2$ Petz hierarchy completely reverses, and the global optimum over all symmetric Petz metrics is achieved at the exact interior rational ``Goldilocks'' point $f''(1)^*=-\frac{23}{66}$ with $\kappa_*=\frac{12}{11}$ (realized by $f_*(x)=\frac{10}{33}\frac{1+x}{2}+\frac{23}{33}\frac{2x}{1+x}$), strictly beating SLD, WY, BKM, KMS, and Harmonic; moreover at $H=\diag(0,1,10)$, $\kappa_{\mathrm{SLD}}(\infty)\approx -0.1777<0$ while $\kappa_{\mathrm{BKM}}(\infty)\approx +0.1741$, $\kappa_{\mathrm{KMS}}(\infty)\approx +0.3414$, and $\kappa_*\approx +0.5851$ remain strictly positive, establishing metric-dependent curvature sign in $N\ge 3$. Third (\textbf{Theorem~3}), for driven mixed-target reset $\tau_0=(1-\eta)\frac{1}{N}I_N+\eta|\psi\rangle\langle\psi|$, operator concavity of $\log$ reduces the global MLSI over all density matrices $\rho\in\mathcal{D}_+(\mathbb{C}^N)$ relative to the $N\ge 3$ local rate $\beta(\eta):=(1-\frac{\eta}{2})\gamma$ to a sharp three-regime phase diagram: $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)\ge\beta(\eta)$ holds for all $\eta\in[0,1]$ in $N=2$ ($\Lambda_2=0,\eta_c(2)=0$), $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)=\alpha_{\mathrm{loc}}(\infty)=\beta(\eta)$ undergoes an exact continuous second-order Landau phase transition at $\eta_c(3)=\frac{1}{9}$ ($\Lambda_3=\frac{1}{8}$) in $N=3$, and strict sub-local separation $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)<\alpha_{\mathrm{loc}}(\infty)$ persists for every $\eta\in[0,1)$ in every dimension $N\ge 4$ ($\Lambda_N=+\infty,\eta_c(N)=1$). Fourth (\textbf{Theorem~4}), we quantify the $O(1/|\Omega|)$ finite-drive healing window around $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$ and confirm complete $N=4$ Goldilocks inversion. All algebraic pillars are formalized in 32 standalone \texttt{Init}-only Lean~4.36.0 theorems and certified by 6 AST-audited zero-float exact $\mathbb{Q}(i)$ suites.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Quantum Markov semigroups; Entropic Ricci curvature; Petz monotone metrics; Jordan-anomaly cancellation; Goldilocks metric inversion; Modified logarithmic Sobolev inequality; Second-order Landau phase transition.
+
+\noindent\textbf{Record \& Code:} AIRR record \texttt{ARR-2026-3DZBMDE76W9P1ADE}; MIT verification repository \url{https://github.com/lluiseriksson/cptp-jordan-healing-goldilocks-petz-mlsi-transition}.
+
+% ============================================================================
+\section{Introduction}
+% ============================================================================
+
+The differential geometry of quantum Markov semigroups (QMS) built on Petz's classification of monotone Riemannian metrics~\cite{Petz1996,LesniewskiRuskai1999} and Carlen--Maas entropic Ricci curvature~\cite{CarlenMaas2017,CarlenMaas2020,DattaRouze2020,WirthZhang2023} is well understood for detailed-balance (reversible) generators, where positive curvature directly implies modified logarithmic Sobolev inequalities (MLSI)~\cite{KastoryanoTemme2013,GaoRouze2022,BrannanGaoJunge2022}. Far less is known for \emph{driven non-unital} Lindblad semigroups~\cite{Lindblad1976,GKS1976}
+\begin{equation}\label{eq:driven-qms}
+\mathcal{L}_\Omega^*(\rho) = -i\Omega[H,\rho] + \mathcal{L}^*(\rho),
+\end{equation}
+whose non-equilibrium steady state (NESS) $\sigma_\Omega>0$ breaks detailed balance and approaches a dephased limit $\sigma_\infty=\mathcal{P}_{\mathcal{C}(H)}(\tau_0)$ as $|\Omega|\to\infty$.
+
+Recent work established two sharp structural phenomena for driven non-unital dynamics~\cite{ErikssonC28,ErikssonC29}:
+\begin{enumerate}
+\item \textbf{Universal Fr\'echet--Jordan Equivariance and $N\ge 3$ Curvature Collapse:} When $\sigma_\infty=\frac{1}{N}I_N$, the metric-symmetrized generator $H_A(\Omega)$ converges for \emph{every} symmetric Petz monotone metric $f\in\FPetz$ to the universal metric-independent operator
+\begin{equation}\label{eq:Hinf-universal}
+H_\infty(\mathcal{L}^*) = H_{\mathrm{diss}}(\mathcal{L}^*) + \frac{N}{4}\{Y,\cdot\}_0, \qquad
+H_{\mathrm{diss}} := -\frac{1}{2}(\mathcal{L}^* + \Pi_0\mathcal{L}), \quad Y := \mathcal{L}^*\!\left(\tfrac{1}{N}I_N\right),
+\end{equation}
+where $\Pi_0(X)=X-\frac{\Tr(X)}{N}I_N$ projects onto the traceless Hermitian subspace $\mathcal{H}_0=\mathrm{Herm}_0(M_N(\mathbb{C}))$ and $\{Y,X\}_0:=\Pi_0(YX+XY)$ is the traceless Jordan anticommutator. Whenever $[H_\infty,\ad_H]\neq 0$, the entropic curvature operator
+\begin{equation}\label{eq:curv-def}
+\Curv_f(\mathcal{L}_\Omega^*) = H_A + \frac{1}{2}H_A^{-1/2}[H_A,K_A]H_A^{-1/2}, \qquad
+A := M_f^{1/2}(-\mathcal{L}_\Omega^*)M_f^{-1/2} = H_A + K_A,
+\end{equation}
+develops a linear-in-$|\Omega|$ Jordan anomaly $\Omega\,S_{\mathrm{Jordan}}$ with $S_{\mathrm{Jordan}}=\frac{1}{2}H_\infty^{-1/2}[H_\infty,i\ad_H]H_\infty^{-1/2}$, forcing $\kappa_f(\Omega):=\lambda_{\min}(\Curv_f(\mathcal{L}_\Omega^*))\sim -c|\Omega|\to-\infty$. For isotropic reset $\mathcal{L}_{\mathrm{reset}}^*(\rho)=\gamma(\tau_0-\rho)$, Clifford algebra in $N=2$ kills $\{Y,\cdot\}_0\equiv 0$ so $\kappa_f(\Omega)>0$ persists uniformly for all $\Omega\in\mathbb{R}$ with strict ordering $\mathrm{SLD}<\mathrm{WY}<\mathrm{BKM}<\mathrm{KMS}<\mathrm{HARM}=\gamma$, whereas for every $N\ge 3$ and pure $\tau_0=|\psi\rangle\langle\psi|$ the Jordan term collapses $\kappa_f(\Omega)\sim -\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}|\Omega|\to-\infty$~\cite{ErikssonC29}.
+\item \textbf{Pure-Target Global MLSI Phase Transition:} At $\eta=1$ (pure target $|\psi\rangle\langle\psi|$), the asymptotic global MLSI constant jumps discontinuously from $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)=\frac{\gamma}{2\ln 2}>\frac{\gamma}{2}=\alpha_{\mathrm{loc}}(\infty)$ at $N=2$ to $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)=\frac{\gamma}{2}=\alpha_{\mathrm{loc}}(\infty)$ for every $N\ge 3$~\cite{ErikssonC29}.
+\end{enumerate}
+
+These results left three fundamental open questions:
+\begin{itemize}
+\item[(Q1)] \emph{Can a genuinely non-unital physical CPTP Lindbladian cancel the $N\ge 3$ Jordan anomaly identically ($S_{\mathrm{Jordan}}\equiv 0$), restoring strictly positive entropic Ricci curvature $\kappa_f(\Omega)>0$ for all $\Omega\in\mathbb{R}$ and all $N\ge 2$?}
+\item[(Q2)] \emph{Once $S_{\mathrm{Jordan}}\equiv 0$ in $N\ge 3$, how does $\lim_{|\Omega|\to\infty}\Curv_f(\mathcal{L}^*,\Omega)$ depend on the Petz metric $f\in\FPetz$? Does the $N=2$ Harmonic-optimal hierarchy survive, or does it invert?}
+\item[(Q3)] \emph{For general mixed targets $\tau_0=(1-\eta)\frac{1}{N}I_N+\eta|\psi\rangle\langle\psi|$ ($\eta\in[0,1]$), where does global MLSI coincide with local MLSI $\alpha_{\mathrm{loc}}(\infty)=(1-\frac{\eta}{2})\gamma$, and where does strict sub-local separation occur (as known at $\eta=0$ for $N\ge 3$ depolarizing semigroups~\cite{DiaconisSaloffCoste1996,MullerHermes2016})?}
+\end{itemize}
+
+In this paper we answer (Q1)--(Q3) completely and in closed form. Surprisingly, all three answers uncover sharp, exact rational landmarks that are invisible in $N=2$:
+\begin{enumerate}
+\item \textbf{Counter-anisotropic CPTP Jordan healing:} An isotropic dissipator ($\mathcal{L}_{\mathrm{reset}}^*$) is destabilized in $N\ge 3$ by the non-unital Jordan drift $+\frac{N}{4}\{Y,\cdot\}_0$. Restoring exact isotropy $H_\infty=\frac{N}{2}\gamma I_{\mathcal{H}_0}$ requires a \emph{deliberately anisotropic} physical Lindbladian $\mathcal{L}_{\mathrm{heal}}^*$ whose dissipative anisotropy exactly counter-compensates the Jordan drift at the universal, dimension- and temperature-independent weights $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$ (Theorem~\ref{thm:cptp-healing}).
+\item \textbf{Second-order Fr\'echet--Petz affine law and rational Goldilocks inversion:} In $N\ge 3$, the two second-order operator structures $\{\Delta^2,X\}_0$ and $\Delta X\Delta$ are linearly independent, yielding an exact affine law $\Curv_{\infty,f}=C_0+f''(1)C_1$ whose minimum eigenvalue is concave in $f''(1)\in[-\frac{1}{2},0]$. Harmonic crashes below WY, BKM, and KMS (and below SLD in $N=4$), while the unique global optimum in $N=3, H=\diag(0,1,2)$ sits at the exact interior rational ``Goldilocks'' metric $f''(1)^*=-\frac{23}{66}$ with $\kappa_*=\frac{12}{11}$ (Theorem~\ref{thm:goldilocks}). Even more strikingly, at $H=\diag(0,1,10)$, SLD yields strictly negative curvature ($\approx -0.1777$) while BKM, KMS, and Goldilocks remain strictly positive.
+\item \textbf{Three-regime mixed-target global MLSI phase diagram with exact Landau transition at $\eta_c(3)=\frac{1}{9}$:} While $N=2$ has exact local--global coincidence for all $\eta\in[0,1]$ ($\eta_c(2)=0$) and every $N\ge 4$ has strict sub-local separation for every $\eta\in[0,1)$ ($\eta_c(N)=1$), the qutrit $N=3$ sits uniquely at the boundary and exhibits an exact continuous second-order Landau bifurcation at $\eta_c(3)=\frac{1}{9}$ ($\Lambda_3=\frac{1}{8}$) (Theorem~\ref{thm:mlsi-phase}).
+\end{enumerate}
+
+% ============================================================================
+\section{Preliminaries and Setup}
+% ============================================================================
+
+Fix $N\ge 2$ and let $\mathcal{H}_0=\{X\in M_N(\mathbb{C}): X=X^\dagger,\;\Tr(X)=0\}$ be the $(N^2-1)$-dimensional real Hilbert space equipped with the Hilbert--Schmidt inner product $\langle X,Y\rangle_{\mathrm{HS}}=\Tr(XY)$. For a symmetric operator-monotone Petz function $f:(0,\infty)\to(0,\infty)$ satisfying $f(1)=1$ and $f(x)=x f(x^{-1})$ (written $f\in\FPetz$), Petz's representation~\cite{Petz1996} implies $f'(1)=\frac{1}{2}$ and $f''(1)\in[-\frac{1}{2},0]$~\cite{LesniewskiRuskai1999}. The five canonical benchmarks are:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Metric & SLD & WY & BKM & KMS & HARM \\
+\midrule
+$f(x)$ & $\frac{1+x}{2}$ & $\frac{(1+\sqrt{x})^2}{4}$ & $\frac{x-1}{\ln x}$ & $\sqrt{x}$ & $\frac{2x}{1+x}$ \\
+$f''(1)$ & $0$ & $-\frac{1}{8}$ & $-\frac{1}{6}$ & $-\frac{1}{4}$ & $-\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For any faithful state $\sigma>0$, the Petz mean operator $J_{\sigma,f}=R_\sigma f(L_\sigma R_\sigma^{-1})$ defines the monotone metric $\langle X,Y\rangle_{\sigma,f}=\Tr(X^\dagger J_{\sigma,f}^{-1}(Y))$ on $\mathcal{H}_0$, with positive-definite Gram matrix $M_f(\sigma)$. In the $M_f$-orthonormalized frame, the driven generator $-\mathcal{L}_\Omega^*$ has representation $A=M_f^{1/2}(-\mathcal{L}_\Omega^*)M_f^{-1/2}=H_A+K_A$ ($H_A=H_A^\dagger$, $K_A=-K_A^\dagger$), local MLSI (Poincar\'e) rate $\alpha_{\mathrm{loc}}(\Omega)=\lambda_{\min}(H_A)$, and entropic Ricci curvature operator $\Curv_f(\mathcal{L}_\Omega^*)=H_A+\frac{1}{2}H_A^{-1/2}[H_A,K_A]H_A^{-1/2}$ with lower bound $\kappa_f(\Omega)=\lambda_{\min}(\Curv_f(\mathcal{L}_\Omega^*))$~\cite{ErikssonC28,ErikssonC29}.
+
+Fix a pure target vector $|\psi\rangle\in\mathbb{C}^N$ with rank-1 projector $P:=|\psi\rangle\langle\psi|$ and orthogonal complement $Q:=I_N-P$. The space $\mathcal{H}_0$ decomposes orthogonally under the $SU(N-1)$ stabilizer of $P$ into three irreducible sectors:
+\begin{equation}\label{eq:sector-decomp}
+\mathcal{H}_0 = V_{\mathrm{rad}} \oplus V_{\mathrm{cross}} \oplus V_{\perp,0},
+\end{equation}
+where $V_{\mathrm{rad}}=\mathbb{R}(P-\frac{1}{N}I_N)$ ($\dim=1$), $V_{\mathrm{cross}}=\{PXQ+QXP: X\in\mathcal{H}_0\}$ ($\dim=2(N-1)$), and $V_{\perp,0}=\{QXQ: X\in\mathcal{H}_0,\;\Tr(QXQ)=0\}$ ($\dim=(N-1)^2-1=N^2-2N$), with $1+2(N-1)+(N^2-2N)=N^2-1$ (at $N=2$, $V_{\perp,0}=\{0\}$). Throughout Theorems~\ref{thm:cptp-healing}--\ref{thm:stability}, $H=\diag(E_1,\dots,E_N)$ is a non-degenerate Hermitian Hamiltonian with unbiased target $|\langle E_j|\psi\rangle|^2=\frac{1}{N}$ (canonically $|\psi\rangle=\frac{1}{\sqrt{N}}(1,\dots,1)^\top$, so $\diag_H(P)=\frac{1}{N}I_N$ and $\lim_{|\Omega|\to\infty}\sigma_\Omega=\frac{1}{N}I_N$).
+
+% ============================================================================
+\section{Theorem 1: Universal Physical CPTP Jordan-Anomaly Cancellation}
+% ============================================================================
+
+Let $\{|\phi_1\rangle,\dots,|\phi_{N-1}\rangle\}$ be any orthonormal basis of $\mathrm{ran}(Q)$, and write $\mathcal{D}_L^*(\rho):=L\rho L^\dagger-\frac{1}{2}\{L^\dagger L,\rho\}$ for the standard GKLS dissipator. Define the four $SU(N-1)$-invariant physical CPTP elementary generators:
+\begin{align}
+\mathcal{L}_{\mathrm{AD}}^*(\rho) &:= \sum_{k=1}^{N-1}\mathcal{D}_{|\psi\rangle\langle\phi_k|}^*(\rho) = \Tr(Q\rho)\,P - \tfrac{1}{2}\{Q,\rho\},\label{eq:LAD}\\
+\mathcal{L}_{\mathrm{UP}}^*(\rho) &:= \sum_{k=1}^{N-1}\mathcal{D}_{|\phi_k\rangle\langle\psi|}^*(\rho) = \Tr(P\rho)\,Q - \tfrac{N-1}{2}\{P,\rho\},\label{eq:LUP}\\
+\mathcal{L}_{\mathrm{DEPH}}^*(\rho) &:= \mathcal{D}_P^*(\rho) = P\rho P - \tfrac{1}{2}\{P,\rho\},\label{eq:LDEPH}\\
+\mathcal{L}_{\mathrm{PERP}}^*(\rho) &:= \sum_{j,k=1}^{N-1}\mathcal{D}_{|\phi_j\rangle\langle\phi_k|}^*(\rho) = \Tr(Q\rho)\,Q - \tfrac{N-1}{2}\{Q,\rho\}.\label{eq:LPERP}
+\end{align}
+For thermal pumping rates $\gamma_\downarrow,\gamma_\uparrow\ge 0$ with $\gamma:=\gamma_\downarrow+\gamma_\uparrow>0$ and dimensionless non-negative weights $w_{\mathrm{d}},w_\perp\ge 0$, consider the physical CPTP cone
+\begin{equation}\label{eq:Lcone}
+\mathcal{L}_{w_{\mathrm{d}},w_\perp}^* := \gamma_\downarrow\mathcal{L}_{\mathrm{AD}}^* + \gamma_\uparrow\mathcal{L}_{\mathrm{UP}}^* + \gamma w_{\mathrm{d}}\,\mathcal{L}_{\mathrm{DEPH}}^* + \gamma w_\perp\,\mathcal{L}_{\mathrm{PERP}}^*.
+\end{equation}
+
+\begin{theorem}[Universal Physical CPTP Jordan-Anomaly Cancellation and Cone Obstruction]\label{thm:cptp-healing}
+Let $N\ge 2$, $\gamma_\downarrow,\gamma_\uparrow\ge 0$ with $\gamma=\gamma_\downarrow+\gamma_\uparrow>0$, and $w_{\mathrm{d}},w_\perp\ge 0$. Then for every symmetric Petz monotone metric $f\in\FPetz$:
+\begin{enumerate}
+\item \textbf{Temperature-independent block spectrum of $H_\infty$:} On $\mathcal{H}_0=V_{\mathrm{rad}}\oplus V_{\mathrm{cross}}\oplus V_{\perp,0}$, the non-unital drift is $Y=\mathcal{L}_{w_{\mathrm{d}},w_\perp}^*(\frac{1}{N}I_N)=(\gamma_\downarrow-\gamma_\uparrow)(P-\frac{1}{N}I_N)$, and the universal Fr\'echet--Jordan limit~\eqref{eq:Hinf-universal} is diagonal across the three sectors with eigenvalues independent of the thermal ratio $\gamma_\downarrow/\gamma_\uparrow$:
+\begin{equation}\label{eq:Hinf-blocks}
+H_\infty(\mathcal{L}_{w_{\mathrm{d}},w_\perp}^*) = \gamma\,\diag\!\left(\frac{N}{2},\; \frac{N}{4}+\frac{w_{\mathrm{d}}}{2}+\frac{N-1}{2}w_\perp,\; \frac{1}{2}+(N-1)w_\perp\right).
+\end{equation}
+\item \textbf{Unique dimension- and temperature-independent healing point:} For every $N\ge 3$, $H_\infty(\mathcal{L}_{w_{\mathrm{d}},w_\perp}^*)$ is isotropic (equivalently, the linear Jordan anomaly $S_{\mathrm{Jordan}}=\frac{1}{2}H_\infty^{-1/2}[H_\infty,i\ad_H]H_\infty^{-1/2}$ vanishes identically for all generic $H$) \emph{if and only if}
+\begin{equation}\label{eq:healing-weights}
+(w_{\mathrm{d}},w_\perp) = \left(\frac{1}{2},\; \frac{1}{2}\right),
+\end{equation}
+yielding $H_\infty(\mathcal{L}_{\mathrm{heal}}^*)=\frac{N}{2}\gamma\,I_{\mathcal{H}_0}$ and $\alpha_{\mathrm{loc}}(\infty)=\frac{N}{2}\gamma$. At $N=2$, $V_{\perp,0}=\{0\}$ and $\mathcal{L}_{\mathrm{DEPH}}^*=\mathcal{L}_{\mathrm{PERP}}^*=\frac{1}{4}\mathcal{D}_{\sigma_z}^*$, so any $w_{\mathrm{d}}+w_\perp=1$ recovers the Optical Bloch $T_1=T_2$ isotropic limit $H_\infty=\gamma I_{\mathcal{H}_0}$.
+\item \textbf{Genuine dissipator anisotropy:} For $N\ge 3$ and $\gamma_\downarrow=\gamma, \gamma_\uparrow=0$, the healed generator $\mathcal{L}_{\mathrm{heal}}^*$ has pure steady state $P$ and three pairwise strictly distinct dissipator eigenvalues $\left(-\gamma,\; -\frac{N+2}{4}\gamma,\; -\frac{N+1}{2}\gamma\right)$ on $(V_{\mathrm{rad}},V_{\mathrm{cross}},V_{\perp,0})$; hence $\mathcal{L}_{\mathrm{heal}}^*$ is strictly non-depolarizing and cancels $S_{\mathrm{Jordan}}$ by exact counter-anisotropy.
+\item \textbf{CPTP cone obstruction without orthogonal-subspace mixing:} For every $N\ge 3$ and $w_\perp=0$ (amplitude damping/pumping plus selective dephasing only), $H_\infty|_{V_{\mathrm{rad}}}-H_\infty|_{V_{\perp,0}}=\frac{N-1}{2}\gamma>0$ independently of $w_{\mathrm{d}}\ge 0$, so $S_{\mathrm{Jordan}}\neq 0$ and $\kappa_f(\Omega)\to-\infty$ linearly for all $w_{\mathrm{d}}\ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct evaluation of the basis-free forms~\eqref{eq:LAD}--\eqref{eq:LPERP} and their Heisenberg adjoints projected to $\mathcal{H}_0$ on $X_{\mathrm{rad}}=P-\frac{1}{N}I_N$, $X_{\mathrm{cross}}\in V_{\mathrm{cross}}$, and $X_\perp\in V_{\perp,0}$ gives:
+\begin{itemize}
+\item For $\mathcal{L}_{\mathrm{AD}}^*$: $\lambda^*=(-1,-\frac{1}{2},-1)$, $\Pi_0\mathcal{L}_{\mathrm{AD}}=(-1,-\frac{1}{2},-1)$, so $H_{\mathrm{diss}}(\mathrm{AD})=(1,\frac{1}{2},1)$, while $Y_{\mathrm{AD}}=P-\frac{1}{N}I_N$. Since $\{P-\frac{1}{N}I_N,X\}_0$ has eigenvalues $(\frac{2(N-2)}{N},\frac{N-2}{N},-\frac{2}{N})$ on $(V_{\mathrm{rad}},V_{\mathrm{cross}},V_{\perp,0})$, adding $+\frac{N}{4}\{Y_{\mathrm{AD}},\cdot\}_0=(\frac{N-2}{2},\frac{N-2}{4},-\frac{1}{2})$ yields
+\[
+H_\infty(\mathrm{AD}) = \left(1+\frac{N-2}{2},\; \frac{1}{2}+\frac{N-2}{4},\; 1-\frac{1}{2}\right) = \left(\frac{N}{2},\; \frac{N}{4},\; \frac{1}{2}\right).
+\]
+\item For $\mathcal{L}_{\mathrm{UP}}^*$: $\lambda^*=(-(N-1),-\frac{N-1}{2},0)=\Pi_0\mathcal{L}_{\mathrm{UP}}$, so $H_{\mathrm{diss}}(\mathrm{UP})=(N-1,\frac{N-1}{2},0)$, while $Y_{\mathrm{UP}}=-(P-\frac{1}{N}I_N)=-Y_{\mathrm{AD}}$ carries the \emph{opposite} Jordan shift $(-\frac{N-2}{2},-\frac{N-2}{4},+\frac{1}{2})$. Adding them yields the exact same vector:
+\[
+H_\infty(\mathrm{UP}) = \left((N-1)-\frac{N-2}{2},\; \frac{N-1}{2}-\frac{N-2}{4},\; 0+\frac{1}{2}\right) = \left(\frac{N}{2},\; \frac{N}{4},\; \frac{1}{2}\right).
+\]
+\item For the unital self-adjoint channels $\mathcal{L}_{\mathrm{DEPH}}^*$ and $\mathcal{L}_{\mathrm{PERP}}^*$, $Y=0$ and $H_\infty(\mathrm{DEPH})=H_{\mathrm{diss}}(\mathrm{DEPH})=(0,\frac{1}{2},0)$, $H_\infty(\mathrm{PERP})=H_{\mathrm{diss}}(\mathrm{PERP})=(0,\frac{N-1}{2},N-1)$.
+\end{itemize}
+Linearity of~\eqref{eq:Hinf-universal} in $\mathcal{L}^*$ immediately produces~\eqref{eq:Hinf-blocks}. For $N\ge 3$, equating the $V_{\perp,0}$ and $V_{\mathrm{rad}}$ entries gives $\frac{1}{2}+(N-1)w_\perp=\frac{N}{2}\iff w_\perp=\frac{1}{2}$; substituting into $V_{\mathrm{cross}}$ gives $\frac{N}{4}+\frac{w_{\mathrm{d}}}{2}+\frac{N-1}{4}=\frac{N}{2}\iff w_{\mathrm{d}}=\frac{1}{2}$. At $w_\perp=0$, $\frac{N}{2}-\frac{1}{2}=\frac{N-1}{2}>0$ for all $N\ge 3$, proving the cone obstruction. Finally, at $(\gamma_\downarrow,\gamma_\uparrow,w_{\mathrm{d}},w_\perp)=(\gamma,0,\frac{1}{2},\frac{1}{2})$, the dissipator eigenvalues on $(V_{\mathrm{rad}},V_{\mathrm{cross}},V_{\perp,0})$ are $(-1,-\frac{1}{2}-\frac{1}{4}-\frac{N-1}{4},-1-\frac{N-1}{2})\gamma=(-1,-\frac{N+2}{4},-\frac{N+1}{2})\gamma$, which are strictly decreasing for all $N\ge 3$.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 2: Second-Order Fr\'echet--Petz Affine Law and Rational Goldilocks Inversion}
+% ============================================================================
+
+Once $H_\infty=c\,I_{\mathcal{H}_0}$ ($c=\frac{N}{2}\gamma$), the leading $O(\Omega)$ commutator in~\eqref{eq:curv-def} vanishes identically, and the asymptotic curvature is governed by the \emph{second-order} expansion of the Petz metric inverse around the maximally mixed state.
+
+\begin{lemma}[Universal Second-Order Fr\'echet--Petz Operator Expansion]\label{lem:second-order-petz}
+For every symmetric Petz monotone function $f\in\FPetz$, every $N\ge 2$, and every traceless Hermitian perturbation $\delta\in\mathcal{H}_0$ with $\|\delta\|<\frac{1}{N}$,
+\begin{equation}\label{eq:petz-2nd}
+J_{\frac{1}{N}I_N+\delta,f}^{-1}(X)
+= N X - \frac{N^2}{2}\{\delta,X\}
++ N^3\!\left[\frac{1-2f''(1)}{4}\{\delta^2,X\} + \frac{1+2f''(1)}{2}\,\delta X\delta\right] + O(\|\delta\|^3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the eigenbasis of $\sigma=\frac{1}{N}I_N+\delta$ with eigenvalues $\lambda_j=\frac{1}{N}+d_j$, the $(j,k)$ entry of $J_{\sigma,f}^{-1}(X)$ is $X_{jk}/m_f(\lambda_j,\lambda_k)$, where $m_f(a,b)=b\,f(a/b)$. Writing $u=N d_j$, $v=N d_k$, symmetry $f(x)=x f(x^{-1})$ gives $f(1)=1$, $f'(1)=\frac{1}{2}$, and
+\[
+\frac{1}{N m_f(\frac{1+u}{N},\frac{1+v}{N})}
+= \frac{1}{(1+v)f\!\left(\frac{1+u}{1+v}\right)}
+= 1 - \frac{u+v}{2} + \frac{1-2f''(1)}{4}(u^2+v^2) + \frac{1+2f''(1)}{2}uv + O((|u|+|v|)^3).
+\]
+Multiplying by $N X_{jk}$ and identifying $u^2+v^2$ with $\{\delta^2,X\}$ and $uv$ with $\delta X\delta$ yields~\eqref{eq:petz-2nd}.
+\end{proof}
+
+Notice why $N=2$ and $N\ge 3$ behave qualitatively differently at second order: for $N=2$ traceless $2\times 2$ matrices, $\delta^2=\frac{1}{2}\Tr(\delta^2)I_2$ is scalar, so $\{\delta^2,X\}_0$ and $\delta X\delta$ collapse into a single linear dependence on $f''(1)$ that is minimized at the boundary $f''(1)=-\frac{1}{2}$ (Harmonic). For $N\ge 3$, $\{\delta^2,X\}_0$ and $\delta X\delta$ are \emph{linearly independent} operators on $\mathcal{H}_0$: SLD ($f''(1)=0$) puts maximal weight $\frac{1}{2}$ on $\delta X\delta$ and minimal weight $\frac{1}{4}$ on $\{\delta^2,X\}$, whereas Harmonic ($f''(1)=-\frac{1}{2}$) kills $\delta X\delta$ completely and doubles the $\{\delta^2,X\}$ weight to $\frac{1}{2}$.
+
+\begin{theorem}[Affine Petz Curvature Law, Exact Rational Goldilocks Optimum, and Metric-Sign Separation]\label{thm:goldilocks}
+Let $\mathcal{L}^*$ be any Jordan-healed Lindbladian with $H_\infty(\mathcal{L}^*)=c\,I_{\mathcal{H}_0}$ ($c>0$) and $\lim_{|\Omega|\to\infty}\sigma_\Omega=\frac{1}{N}I_N$, and write the NESS perturbation series as $\sigma_\Omega=\frac{1}{N}I_N+\Omega^{-1}\Delta_1+\Omega^{-2}\Delta_2+O(\Omega^{-3})$.
+\begin{enumerate}
+\item \textbf{Universal Affine Curvature Law:} For every $f\in\FPetz$, the asymptotic entropic Ricci curvature operator exists and is \emph{strictly affine} in $f''(1)\in[-\frac{1}{2},0]$:
+\begin{equation}\label{eq:affine-law}
+\lim_{|\Omega|\to\infty}\Curv_f(\mathcal{L}^*,\Omega) = C_0 + f''(1)\,C_1, \qquad \Tr(C_0) = c(N^2-1),\quad \Tr(C_1)=0,
+\end{equation}
+where $C_0,C_1$ are explicit Hermitian operators on $\mathcal{H}_0$ independent of $f$. Consequently, $\kappa_f(\infty):=\lambda_{\min}(C_0+f''(1)C_1)$ is a \emph{concave} piecewise-analytic function of $f''(1)\in[-\frac{1}{2},0]$.
+\item \textbf{Exact $N=3$ Algebraic Benchmark ($H=\diag(0,1,2)$, $\mathcal{L}_{\mathrm{heal}}^*$ with $\gamma_\downarrow=1,\gamma_\uparrow=0$):} The characteristic polynomial $\det(C_0+f_2 C_1-\lambda I_8)$ factors over $\mathbb{Z}[f_2,\lambda]$ as
+\begin{equation}\label{eq:charpoly-n3}
+18345885696\,\det(C_0+f_2 C_1-\lambda I_8) = F_{\mathrm{lin}}(f_2,\lambda)\,F_{Q_1}(f_2,\lambda)\,F_{Q_2}(f_2,\lambda)\,F_{\mathrm{cub}}(f_2,\lambda),
+\end{equation}
+where $F_{\mathrm{lin}}=24\lambda+24f_2-35$, $F_{Q_1}=-1152\lambda^2+(1152f_2+3504)\lambda+(36f_2^2-1644f_2-2615)$,
+\[
+F_{Q_2}(f_2,\lambda) = -1152\lambda^2 + (2544-1152f_2)\lambda + (900f_2^2+1884f_2-1295),
+\]
+and $F_{\mathrm{cub}}=576\lambda^3-(576f_2+3048)\lambda^2+(-1368f_2^2+1128f_2+5122)\lambda+(108f_2^3+2214f_2^2-459f_2-2770)$. In particular:
+\begin{itemize}
+\item[(a)] \emph{Purely dyadic rational BKM spectrum:} At $f_2=-\frac{1}{6}$,
+\[
+\spec\!\left(\Curv_{\infty,\mathrm{BKM}}(\mathcal{L}_{\mathrm{heal}}^*)\right) = \left\{1,\;\frac{5}{4},\;\frac{5}{4},\;\frac{11}{8},\;\frac{13}{8},\;\frac{13}{8},\;\frac{13}{8},\;\frac{9}{4}\right\},
+\]
+with exact spectral sum $12$, sum of squares $19$, variance $\frac{1}{8}$, and $\kappa_{\mathrm{BKM}}(\infty)=1>0$.
+\item[(b)] \emph{Exact rational Goldilocks Petz optimum:} The unique global maximum of $\kappa_f(\infty)$ over ALL symmetric Petz monotone metrics $f\in\FPetz$ is attained at the interior rational point
+\begin{equation}\label{eq:goldilocks-exact}
+f''(1)^* = -\frac{23}{66} \approx -0.348485, \qquad \max_{f\in\FPetz}\kappa_f(\infty) = \frac{12}{11} \approx 1.090909,
+\end{equation}
+explicitly realized by the operator-monotone convex combination $f_*(x)=\frac{10}{33}\frac{1+x}{2}+\frac{23}{33}\frac{2x}{1+x}\in\FPetz$.
+\item[(c)] \emph{Complete reversal of the $N=2$ Petz hierarchy:} All five classical Petz metrics satisfy the strict ordering
+\begin{equation}\label{eq:n3-ordering}
+\kappa_{\mathrm{SLD}}\approx 0.7959 < \kappa_{\mathrm{HARM}}\approx 0.9360 < \kappa_{\mathrm{WY}}\approx 0.9551 < \kappa_{\mathrm{BKM}} = 1 < \kappa_{\mathrm{KMS}}\approx 1.0658 < \kappa_* = \frac{12}{11}.
+\end{equation}
+\end{itemize}
+\item \textbf{Metric-Dependent Curvature Sign in $N=3$:} For $\mathcal{L}_{\mathrm{heal}}^*$ with $H=\diag(0,1,10)$, the asymptotic SLD curvature is \emph{strictly negative} ($\kappa_{\mathrm{SLD}}(\infty)\approx -0.17767<0$), whereas WY ($+0.08780$), Harmonic ($+0.08876$), BKM ($+0.17406$), KMS ($+0.34141$), and the Goldilocks metric ($+0.58514$ at $f''(1)\approx -0.3834$) all remain \emph{strictly positive}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\varepsilon=\Omega^{-1}$. By Lemma~\ref{lem:second-order-petz}, $M_f(\sigma_\Omega)=N I+\varepsilon M_1+\varepsilon^2(M_{2,0}+f_2 M_{2,1})+O(\varepsilon^3)$, where $M_1,M_{2,0},M_{2,1}$ are independent of $f$. Taking the matrix square root gives $M_f^{1/2}=\sqrt{N}(I+\varepsilon S_1+\varepsilon^2(S_{2,0}+f_2 S_{2,1})+O(\varepsilon^3))$ with $S_1=\frac{1}{2N}M_1$, $S_{2,0}=\frac{1}{2N}M_{2,0}-\frac{1}{2}S_1^2$, and $S_{2,1}=\frac{1}{2N}M_{2,1}$ strictly linear in $f_2$. Expanding $A=M_f^{1/2}(i\Omega\ad_H-\mathcal{L}^*)M_f^{-1/2}=\varepsilon^{-1}A_{-1}+A_0+\varepsilon(A_{1,0}+f_2 A_{1,1})+O(\varepsilon^2)$ gives $A_{-1}=i\ad_H$ (skew-adjoint) and $H_A=H_{A,0}+\varepsilon(H_{A,1,0}+f_2 H_{A,1,1})+O(\varepsilon^2)$. Since $H_{A,0}=H_\infty=c\,I_{\mathcal{H}_0}$, we have $[H_{A,0},A_{-1}]=0$ identically, so
+\[
+\Curv_f(\mathcal{L}_\Omega^*) = c\,I_{\mathcal{H}_0} + \frac{1}{2c}[H_{A,1,0}+f_2 H_{A,1,1},\,i\ad_H] + O(\Omega^{-1}) = C_0 + f_2 C_1 + O(\Omega^{-1}).
+\]
+Since every commutator is traceless, $\Tr(C_0)=c(N^2-1)$ and $\Tr(C_1)=0$. Concavity of $\lambda_{\min}(C_0+f_2 C_1)$ follows from the Rayleigh--Ritz variational principle as an infimum of affine functions.
+
+For $N=3, H=\diag(0,1,2)$ and $\mathcal{L}_{\mathrm{heal}}^*$ ($\gamma_\downarrow=1,\gamma_\uparrow=0$), solving $-i[H,\Delta_1]+\mathcal{L}_{\mathrm{heal}}^*(\frac{1}{3}I_3)=0$ and the diagonal secular condition yields exact rational matrices $\Delta_1$ (entries $\pm\frac{i}{3},\pm\frac{i}{6}$) and $\Delta_2$ (diagonal $(-\frac{1}{18},\frac{1}{9},-\frac{1}{18})$, off-diagonals $\frac{13}{24},\frac{1}{24}$), producing exact rational $8\times 8$ operators $C_0,C_1$ whose characteristic polynomial factors as~\eqref{eq:charpoly-n3}. The smaller root of $F_{Q_2}=0$ is
+\[
+\lambda_{\min}^{(Q_2)}(f_2) = \frac{53 - 24f_2 - \sqrt{D_{Q_2}(f_2)}}{48}, \qquad D_{Q_2}(f_2) := 2376 f_2^2 + 1224 f_2 + 219.
+\]
+Remarkably, $11 D_{Q_2}(f_2)=6(66f_2+17)^2+675>0$ everywhere, and the exact sum-of-squares identity
+\begin{equation}\label{eq:goldilocks-sos}
+121\,D_{Q_2}(f_2) - (7 - 264 f_2)^2 = 50\,(66 f_2 + 23)^2 \ge 0
+\end{equation}
+proves $\lambda_{\min}^{(Q_2)}(f_2)\le\frac{12}{11}$ for all $f_2\in\mathbb{R}$, with unique equality at $f_2^*=-\frac{23}{66}$ where $D_{Q_2}(-\frac{23}{66})=81=9^2$. At $f_2^*=-\frac{23}{66}$, the linear branch equals $\frac{35}{24}+\frac{23}{66}=\frac{477}{264}>\frac{12}{11}$, both $F_{Q_1}$ roots exceed $\frac{12}{11}$ (verified by $F_{Q_1}(-\frac{23}{66},\frac{12}{11})<0$ and vertex $>\frac{12}{11}$), and all three $F_{\mathrm{cub}}$ roots exceed $\frac{12}{11}$ (Descartes' sign rule on $F_{\mathrm{cub}}(-\frac{23}{66},\frac{12}{11}-z)$). Hence $\kappa_*=\frac{12}{11}$ is the unique global maximum over $\FPetz$. Evaluating $F_{\mathrm{cub}}(-\frac{1}{2},\cdot)$ at $\frac{9}{10}$ and $\frac{19}{20}$ traps $\kappa_{\mathrm{HARM}}\in(\frac{9}{10},\frac{19}{20})$ strictly below $\kappa_{\mathrm{WY}}\approx 0.9551$, certifying~\eqref{eq:n3-ordering}. Part~3 is certified directly by exact Bunch--Kaufman $LDL^*$ inertia of $C_0+f_2 C_1$ for $H=\diag(0,1,10)$ in Suite~3 of \texttt{verify\_zero\_float.py}.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 3: Exact Three-Regime Mixed-Target Global MLSI Phase Transition}
+% ============================================================================
+
+We now resolve the global MLSI constant for the driven mixed-target reset semigroup $\mathcal{L}_\Omega^*(\rho)=-i\Omega[H,\rho]+\gamma(\tau_0-\rho)$ with
+\begin{equation}\label{eq:mixed-target}
+\tau_0 = (1-\eta)\frac{I_N}{N} + \eta\,P, \qquad \eta\in[0,1], \qquad \diag_H(P)=\frac{I_N}{N}.
+\end{equation}
+As $|\Omega|\to\infty$, the steady state converges to $\sigma_\infty=\frac{1}{N}I_N$, the relative entropy approaches $D_\infty(\rho)=D(\rho\|\frac{I_N}{N})=\ln N+\Tr(\rho\ln\rho)$, and the local MLSI constant equals $\alpha_{\mathrm{loc}}(\infty)=\lambda_{\min}(H_\infty)=(1-\frac{\eta}{2})\gamma$ (from $H_\infty(\tau_0)=\gamma(I+\frac{N\eta}{4}\{P-\frac{I_N}{N},\cdot\}_0)$ whose minimum eigenvalue on $V_{\perp,0}$---and on $V_{\mathrm{cross}}$ for $N=2$---is $(1-\frac{\eta}{2})\gamma$). The exact asymptotic entropy production is~\cite{ErikssonC29}
+\begin{equation}\label{eq:Iinf-exact}
+I_\infty(\rho) = \lim_{|\Omega|\to\infty}\left[-\Tr\!\big(\mathcal{L}_\Omega^*(\rho)(\ln\rho-\ln\sigma_\Omega)\big)\right]
+= \gamma\!\left[\Tr(\rho\ln\rho)-\Tr(\tau_0\ln\rho)+N\Tr\!\left(\rho\left(\tau_0-\tfrac{I_N}{N}\right)\right)\right].
+\end{equation}
+
+\begin{theorem}[Exact Three-Regime Mixed-Target Global MLSI Phase Diagram]\label{thm:mlsi-phase}
+Let $N\ge 2$, $\eta\in[0,1]$, and define $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty):=\inf_{\rho\in\mathcal{D}_+(\mathbb{C}^N)\setminus\{I_N/N\}}\frac{I_\infty(\rho)}{2D_\infty(\rho)}$ and $c_{\mathrm{rev}}(M):=\inf_{q\in\Delta_M^\circ\setminus\{U_M\}}\frac{D(U_M\|q)}{D(q\|U_M)}$ (where $U_M=(\frac{1}{M},\dots,\frac{1}{M})$).
+\begin{enumerate}
+\item \textbf{Exact Operator-Concavity Classical Reduction:} For every $\rho\in\mathcal{D}_+(\mathbb{C}^N)$,
+\begin{equation}\label{eq:Iinf-decomp}
+I_\infty(\rho) = \gamma\!\left[D\!\left(\rho\Big\|\frac{I_N}{N}\right) + (1-\eta)\,D\!\left(\frac{I_N}{N}\Big\|\rho\right) + \eta\,\Big(N\langle\psi|\rho|\psi\rangle - 1 - \langle\psi|\ln(N\rho)|\psi\rangle\Big)\right].
+\end{equation}
+By operator concavity of $\ln$, $\langle\psi|\ln(N\rho)|\psi\rangle\le\ln(N\langle\psi|\rho|\psi\rangle)$ with equality iff $|\psi\rangle$ is an eigenvector of $\rho$; hence $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)$ is attained on classical probability vectors $p=(p_0,p_1,\dots,p_{N-1})\in\Delta_N^\circ$ with $p_0=\langle\psi|\rho|\psi\rangle$.
+\item \textbf{Universal Equivalence Criterion:} Writing $\beta(\eta):=(1-\frac{\eta}{2})\gamma$ (which equals $\alpha_{\mathrm{loc}}(\infty)$ for all $N\ge 3$), the bound $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)\ge\beta(\eta)$ (equivalently $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)=\alpha_{\mathrm{loc}}(\infty)$ for $N\ge 3$) holds \emph{if and only if}
+\begin{equation}\label{eq:LambdaN}
+\frac{\eta}{1-\eta} \ge \Lambda_N := \sup_{\substack{p\in\Delta_N^\circ\\ p_0\neq 1/N}} \frac{D(p\|U_N) - D(U_N\|p)}{N p_0 - 1 - \ln(N p_0)}.
+\end{equation}
+\item \textbf{Sharp Three-Regime Dimensional Phase Transition:}
+\begin{itemize}
+\item[(a)] \textbf{Qubit ($N=2$):} $\Lambda_2=0$ and $\eta_c(2)=0$. Writing $\beta(\eta):=(1-\frac{\eta}{2})\gamma$ for the universal $N\ge 3$ local rate, one has $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)\ge\beta(\eta)$ for \emph{every} $\eta\in[0,1]$ (strictly for $\eta>0$, decreasing smoothly from $\gamma$ at $\eta=0$ to $\frac{\gamma}{2\ln 2}\approx 0.7213\gamma$ at $\eta=1$, while remaining strictly below the $N=2$ local rate $\alpha_{\mathrm{loc}}(\infty)=\gamma$ for every $\eta>0$ via the cubic term $-\frac{8}{3}\eta\varepsilon^3$ in $I_\infty/\gamma - 2D_\infty$).
+\item[(b)] \textbf{Qutrit ($N=3$) — Exact Second-Order Landau Phase Transition at $\eta_c(3)=\frac{1}{9}$:} $\Lambda_3=\frac{1}{8}$ and $\eta_c(3)=\frac{1}{9}$ \emph{exactly}:
+\begin{itemize}
+\item For $0\le\eta<\frac{1}{9}$: \emph{strict sub-local separation} $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)<(1-\frac{\eta}{2})\gamma$, driven by a continuous Landau bifurcation $p_0^*(\eta)<\frac{1}{3}<p_1^*(\eta)$ converging to $(\frac{1}{3},\frac{1}{3},\frac{1}{3})$ as $\eta\uparrow\frac{1}{9}$.
+\item For $\frac{1}{9}\le\eta\le 1$: \emph{exact local--global coincidence} $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)=(1-\frac{\eta}{2})\gamma$ over all $\rho\in\mathcal{D}_+(\mathbb{C}^3)$.
+\end{itemize}
+\item[(c)] \textbf{Higher Dimensions ($N\ge 4$):} $\Lambda_N=+\infty$ and $\eta_c(N)=1$. On the penalty-free orthogonal slice $p_0=\frac{1}{N}$ (writing $p_j=\frac{N-1}{N}q_j$, $j=1,\dots,N-1$),
+\begin{equation}\label{eq:slice-exact}
+\frac{I_\infty(\rho)}{2D_\infty(\rho)} = \left(\frac{1}{2} + \frac{1-\eta}{2}\,\frac{D(U_{N-1}\|q)}{D(q\|U_{N-1})}\right)\gamma,
+\end{equation}
+and $c_{\mathrm{rev}}(N-1)<1$ strictly for every $N\ge 4$, proving strict sub-local separation
+\[
+\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty) \le \left(\frac{1}{2} + \frac{1-\eta}{2}\,c_{\mathrm{rev}}(N-1)\right)\gamma < \left(1-\frac{\eta}{2}\right)\gamma = \alpha_{\mathrm{loc}}(\infty)
+\]
+for \emph{every} $N\ge 4$ and \emph{every} $\eta\in[0,1)$, while recovering $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)=\frac{1}{2}\gamma$ at $\eta=1$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact $N=2$ Mixed-Target Local and Global Rate]\label{rem:n2-rate}
+At $N=2$, the Jordan anticommutator $\{P-\frac{1}{2}I_2,\cdot\}_0\equiv 0$ vanishes identically on $\mathcal{H}_0$, so $\alpha_{\mathrm{loc}}(\infty)=\gamma$ for all $\eta\in[0,1]$ (unlike $N\ge 3$, where $V_{\perp,0}\neq\{0\}$ lowers $\alpha_{\mathrm{loc}}(\infty)$ to $(1-\frac{\eta}{2})\gamma$). Since $D(U_2\|p)\ge D(p\|U_2)$ for all $p\in\Delta_2^\circ$ (with equality only at $U_2$), \eqref{eq:Iinf-decomp} immediately gives $\frac{I_\infty(p)}{2D_\infty(p)}\ge\left(1-\frac{\eta}{2}\right)\gamma$ for all $\eta\in[0,1]$ (and in fact at $N=2$ the exact infimum is even strictly larger than $(1-\frac{\eta}{2})\gamma$, rising from $\gamma$ at $\eta=0$ to $\frac{\gamma}{2\ln 2}\approx 0.7213\gamma$ at $\eta=1$). To unify all $N\ge 2$ cleanly, we record in Theorem~\ref{thm:mlsi-phase} that $\Lambda_2=0$ (so $\Phi_2(p;\eta)\ge 0$ for every $\eta\in[0,1]$, with strict excess for $\eta>0$).
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mlsi-phase}]
+\textbf{Step 1 (Identity~\eqref{eq:Iinf-decomp} and Criterion~\eqref{eq:LambdaN}).} Substituting $\tau_0=(1-\eta)\frac{I_N}{N}+\eta P$ into~\eqref{eq:Iinf-exact} and adding/subtracting $\ln N$ yields~\eqref{eq:Iinf-decomp} directly. Since $\ln$ is operator-concave on $(0,\infty)$~\cite{Bhatia1997}, Jensen's inequality gives $\langle\psi|\ln(N\rho)|\psi\rangle\le\ln(N\langle\psi|\rho|\psi\rangle)$, with equality whenever $|\psi\rangle$ is an eigenvector of $\rho$; as $D(\rho\|\frac{I_N}{N})$ and $D(\frac{I_N}{N}\|\rho)$ are unitarily invariant, minimizing $I_\infty(\rho)/(2D_\infty(\rho))$ over all $\rho\in\mathcal{D}_+(\mathbb{C}^N)$ reduces exactly to classical probability vectors $p\in\Delta_N^\circ$ with $p_0=\langle\psi|\rho|\psi\rangle$.
+
+Set $\Phi_N(p;\eta):=I_\infty(p)/\gamma - (2-\eta)D(p\|U_N)$. From~\eqref{eq:Iinf-decomp},
+\begin{equation}\label{eq:PhiN}
+\Phi_N(p;\eta) = (1-\eta)\Big(D(U_N\|p) - D(p\|U_N)\Big) + \eta\Big(N p_0 - 1 - \ln(N p_0)\Big).
+\end{equation}
+Because $N p_0 - 1 - \ln(N p_0)\ge 0$ with equality iff $p_0=\frac{1}{N}$, $\Phi_N(p;\eta)\ge 0$ holds for all $p\in\Delta_N^\circ$ if and only if~\eqref{eq:LambdaN} holds (provided $D(U_N\|p)-D(p\|U_N)\ge 0$ whenever $p_0=\frac{1}{N}$, which holds for $N=2,3$ and fails for $N\ge 4$).
+
+\textbf{Step 2 (Exact Landau Bifurcation in $N=3$ at $\eta_c(3)=\frac{1}{9}$).} Parameterize $\Delta_3^\circ$ around $U_3$ by $p_0=\frac{1}{3}+u$, $p_1=\frac{1}{3}-\frac{u}{2}+v$, $p_2=\frac{1}{3}-\frac{u}{2}-v$. Along the parabola $u=c t^2$, $v=t$, exact Taylor expansion of~\eqref{eq:PhiN} yields $\Phi_3(ct^2,t;\eta)=A_4(\eta,c)t^4+A_6(\eta,c)t^6+O(t^8)$ with
+\[
+A_4(\eta,c) = \frac{9}{2}\big(c^2\eta - c\eta + c - 2\eta + 2\big)
+= \frac{9\eta}{2}\!\left(c - \frac{\eta-1}{2\eta}\right)^2 - \frac{9(\eta-1)(9\eta-1)}{8\eta}.
+\]
+For $0<\eta<\frac{1}{9}$, setting $c^*(\eta)=\frac{\eta-1}{2\eta}<0$ makes $A_{4,\min}(\eta)=-\frac{9(\eta-1)(9\eta-1)}{8\eta}<0$, proving $\Phi_3(c^*t^2,t;\eta)<0$ for all small $t>0$ and hence $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)<(1-\frac{\eta}{2})\gamma$ (at $\eta=0$, $c_{\mathrm{rev}}(3)\approx 0.961649<1$ gives $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)\approx 0.980825\gamma<\gamma$). At $\eta=\frac{1}{9}$, $c^*=-4$ gives $A_4(\frac{1}{9},-4)=0$ and $A_6(\frac{1}{9},-4)=+\frac{808}{5}>0$, confirming a continuous second-order bifurcation.
+
+\textbf{Step 3 (Global Positivity $\Phi_3(p;\frac{1}{9})\ge 0$ on all of $\Delta_3^\circ$).} Notice $D(U_N\|p)-D(p\|U_N)=-\sum_{j=0}^{N-1}(p_j+\frac{1}{N})\ln(Np_j)$. Setting $x_j:=3p_j>0$ ($x_0+x_1+x_2=3$) and $W(x):=27\Phi_3(p;\frac{1}{9})$ gives the \emph{separable} functional
+\begin{equation}\label{eq:W-separable}
+W(x_0,x_1,x_2) = g_0(x_0) + h(x_1) + h(x_2), \qquad
+g_0(x):=3(x-1)-(8x+11)\ln x,\quad h(x):=-8(x+1)\ln x.
+\end{equation}
+On the boundary $\partial\Delta_3$ ($x_j\to 0^+$), $W\to+\infty$, so any global minimum is attained at an interior Lagrange critical point $g_0'(x_0)=h'(x_1)=h'(x_2)=:\lambda$, where $h'(x)=-8(\ln x+1+\frac{1}{x})$ (strictly increasing on $(0,1)$, strictly decreasing on $(1,\infty)$, unique maximum $h'(1)=-16$) and $g_0'(x)=-8\ln x-5-\frac{11}{x}$ (strictly increasing on $(0,\frac{11}{8})$, strictly decreasing on $(\frac{11}{8},\infty)$, with $g_0'(1)=-16$).
+\begin{itemize}
+\item \emph{Case A ($x_1=x_2=\frac{3-x_0}{2}$):} Direct differentiation of $W_{\mathrm{sym}}(x_0)=g_0(x_0)+2h(\frac{3-x_0}{2})$ gives
+\[
+W_{\mathrm{sym}}''(x_0) = \frac{3(17x_0^2-46x_0+33)}{x_0^2(3-x_0)^2} = \frac{3}{17 x_0^2(3-x_0)^2}\Big((17x_0-23)^2+32\Big) > 0
+\]
+for all $x_0\in(0,3)$. Since $W_{\mathrm{sym}}(1)=W_{\mathrm{sym}}'(1)=0$, $W_{\mathrm{sym}}(x_0)>0$ for all $x_0\neq 1$.
+\item \emph{Case B ($x_1<1<x_2$ with $h'(x_1)=h'(x_2)$):} Setting $t=x_2/x_1=e^{2u}$ ($u>0$), the relation $\ln x_2+\frac{1}{x_2}=\ln x_1+\frac{1}{x_1}$ admits the exact explicit parameterization
+\[
+x_1(u) = \frac{1-e^{-2u}}{2u} = e^{-u}\frac{\sinh u}{u}, \qquad
+x_2(u) = \frac{e^{2u}-1}{2u} = e^{u}\frac{\sinh u}{u}, \qquad
+x_1(u)+x_2(u) = \frac{\sinh(2u)}{u} > 2.
+\]
+For $u\ge u_{\max}\approx 0.811066$ (where $\frac{\sinh(2u)}{u}\ge 3$), $x_0+x_1+x_2>3$ trivially. For $u\in(0,u_{\max})$, set $z(u):=3-\frac{\sinh(2u)}{u}\in(0,1)$. Since $g_0'$ is strictly increasing on $(0,\frac{11}{8})$, both roots $x_{0,L}<1<\frac{11}{8}<x_{0,R}$ of $g_0'(x_0)=h'(x_1(u))$ satisfy $x_0+x_1+x_2>3$ provided $x_{0,L}>z(u)$, equivalently
+\[
+D(u) := h'(x_1(u)) - g_0'(z(u)) > 0 \qquad \forall\,u\in(0,u_{\max}).
+\]
+Near $u=0$, alternating/positive series bounds for $x_1(u)=\sum_{k\ge 0}\frac{(-2u)^k}{(k+1)!}$ and $\frac{\sinh(2u)}{u}=2\sum_{k\ge 0}\frac{(2u)^{2k}}{(2k+1)!}$ yield $D(u)=\frac{202}{15}u^4+\frac{7808}{315}u^6+\frac{7223}{175}u^8+O(u^{10})>12.9\,u^4>0$ for all $u\in(0,\frac{1}{10}]$; on $[\frac{1}{10},\frac{4}{5}]$, $D(u)>0$ is certified across 540 graded zero-float rational intervals in Suite~4 of \texttt{verify\_zero\_float.py}; and on $[\frac{4}{5},u_{\max})$, $z(u)<\frac{1}{30}$ and $x_1(u)>\frac{4}{10}$ give $D(u)>250>0$ analytically. Thus Case~B has \emph{no} interior critical points on $x_0+x_1+x_2=3$, proving $W(x)\ge 0$ globally and hence $\Phi_3(p;\eta)\ge 0$ for all $\eta\in[\frac{1}{9},1]$.
+\end{itemize}
+
+\textbf{Step 4 (Universal Strict Separation for $N\ge 4$).} Restricting~\eqref{eq:Iinf-decomp} to the penalty-free slice $p_0=\frac{1}{N}$ (where $N p_0-1-\ln(Np_0)=0$) with $p_j=\frac{N-1}{N}q_j$ ($q\in\Delta_M^\circ$, $M=N-1\ge 3$) yields $D(p\|U_N)=\frac{M}{N}D(q\|U_M)$ and $D(U_N\|p)=\frac{M}{N}D(U_M\|q)$, establishing~\eqref{eq:slice-exact}. Choosing the one-parameter witness $q_\varepsilon=(\frac{1}{M}+\varepsilon,\frac{1}{M}-\frac{\varepsilon}{M-1},\dots,\frac{1}{M}-\frac{\varepsilon}{M-1})$ gives
+\begin{equation}\label{eq:cubic-witness}
+D(U_M\|q_\varepsilon) - D(q_\varepsilon\|U_M) = -\frac{M^3(M-2)}{6(M-1)^2}\,\varepsilon^3 + \frac{M^4(M^2-3M+3)}{6(M-1)^3}\,\varepsilon^4 + O(\varepsilon^5),
+\end{equation}
+which is strictly negative for all small $\varepsilon>0$ whenever $M=N-1\ge 3$ (whereas the cubic term vanishes identically at $M=2$, i.e.\ $N=3$). Hence $c_{\mathrm{rev}}(N-1)<1$ strictly for every $N\ge 4$, yielding strict sub-local separation for every $\eta\in[0,1)$ and $\Lambda_N=+\infty$, $\eta_c(N)=1$.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 4: Codimension-2 Finite-$\Omega$ Stability and $N=4$ Benchmarks}
+% ============================================================================
+
+\begin{theorem}[Codimension-2 Healing Window and $N=4$ Goldilocks Inversion]\label{thm:stability}
+\begin{enumerate}
+\item \textbf{Codimension-2 stability window:} For $N\ge 3$ and detuned weights $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2}+\delta_{\mathrm{d}},\frac{1}{2}+\delta_\perp)$, the operator $H_\infty$ in~\eqref{eq:Hinf-blocks} has anisotropic block shifts $\delta H_\infty=\gamma\diag(0,\frac{1}{2}\delta_{\mathrm{d}}+\frac{N-1}{2}\delta_\perp,(N-1)\delta_\perp)$, which vanish iff $\delta_{\mathrm{d}}=\delta_\perp=0$. Consequently, any nonzero detuning re-ignites a linear Jordan slope $-\kappa_1(\delta_{\mathrm{d}},\delta_\perp)|\Omega|$ with $\kappa_1=O(\|\delta\|)$, restricting strictly positive curvature $\kappa_f(\Omega)>0$ to an $O(1/|\Omega|)$ window around the codimension-2 critical point $(\frac{1}{2},\frac{1}{2})$.
+\item \textbf{$N=4$ Goldilocks Petz inversion:} For $\mathcal{L}_{\mathrm{heal}}^*$ in $N=4$ with $H=\diag(0,1,2,3)$ ($\gamma_\downarrow=1,\gamma_\uparrow=0$), $H_\infty=2 I_{15}$ exactly, $\Tr(C_0)=30$, $\Tr(C_1)=0$, and the five classical Petz metrics invert even beyond $N=3$ with Harmonic dropping strictly \emph{below SLD}:
+\[
+\kappa_{\mathrm{HARM}}\approx 1.10085 < \kappa_{\mathrm{SLD}}\approx 1.14826 < \kappa_{\mathrm{WY}}\approx 1.34131 < \kappa_{\mathrm{BKM}}\approx 1.39160 < \kappa_{\mathrm{KMS}}\approx 1.45769 < \kappa_*\approx 1.47265,
+\]
+with the Goldilocks optimum attained at $f''(1)^*\approx -0.30717$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 follows directly from~\eqref{eq:Hinf-blocks} and the linear Jordan slope $S_{\mathrm{Jordan}}=\frac{1}{2}H_\infty^{-1/2}[\delta H_\infty,i\ad_H]H_\infty^{-1/2}=O(\|\delta\|)$, which overwhelms the $O(1)$ second-order curvature once $|\Omega|\gtrsim C/\|\delta\|$. Part~2 is certified by exact $15\times 15$ $\mathbb{Q}(i)$ perturbation algebra and Bunch--Kaufman $LDL^*$ inertia in Suite~3 of \texttt{verify\_zero\_float.py} (brackets $\kappa_{\mathrm{HARM}}<\frac{111}{100}<\kappa_{\mathrm{SLD}}<\frac{115}{100}<\kappa_{\mathrm{WY}}<\frac{135}{100}<\kappa_{\mathrm{BKM}}<\frac{140}{100}<\kappa_{\mathrm{KMS}}<\frac{146}{100}<\kappa(-61/200)$).
+\end{proof}
+
+% ============================================================================
+\section{Numerical Benchmarks, Figures, and Three-Layer Verification}
+% ============================================================================
+
+Tables~\ref{tab:healing}--\ref{tab:mlsi} and Figures~\ref{fig:healing-goldilocks}--\ref{fig:mlsi-phase} summarize reproducible benchmarks generated by \texttt{scripts/reproduce\_numerics.py} and \texttt{scripts/generate\_figures.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Universal CPTP Jordan healing, thermal invariance, and codimension-2 detuning in $N=3$, $H=\diag(0,1,2)$ (BKM metric, $\gamma=\gamma_\downarrow+\gamma_\uparrow=1$). Notice the finite-$\Omega$ turnover of the detuned $w_\perp=0.51$ curve from $+0.971$ at $\Omega=20$ to $-1.214$ at $\Omega=500$, contrasted with exact asymptotic positivity at $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$.}
+\label{tab:healing}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Generator configuration $(\gamma_\downarrow,\gamma_\uparrow;\,w_{\mathrm{d}},w_\perp)$ & $\Omega=5$ & $\Omega=20$ & $\Omega=100$ & $\Omega=500$ \\
+\midrule
+Healed pure $(1.0, 0.0;\; 0.50, 0.50)$ & $+0.92770$ & $+0.99401$ & $+0.99975$ & $+0.99999$ \\
+Healed thermal $(0.7, 0.3;\; 0.50, 0.50)$ & $+1.36891$ & $+1.38780$ & $+1.38990$ & $+1.39000$ \\
+Healed inverted $(0.2, 0.8;\; 0.50, 0.50)$ & $+1.24381$ & $+1.23588$ & $+1.23526$ & $+1.23524$ \\
+Detuned $(1.0, 0.0;\; 0.50, 0.51)$ & $+0.91949$ & $+0.97099$ & $+0.75235$ & $-1.21418$ \\
+Cone-obstructed $(1.0, 0.0;\; 0.50, 0.00)$ & $-1.10956$ & $-7.15457$ & $-39.79751$ & $-203.09367$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact asymptotic Petz curvature $\kappa_f(\infty)=\lambda_{\min}(C_0+f''(1)C_1)$ across all five classical Petz metrics and the Goldilocks optimum $(f''(1)^*,\kappa_*)$ for $\mathcal{L}_{\mathrm{heal}}^*$ ($\gamma_\downarrow=1,\gamma_\uparrow=0$). At $N=3, H=\diag(0,1,2)$, $(f''(1)^*,\kappa_*)=(-\frac{23}{66},\frac{12}{11})$ is exact rational; at $H=\diag(0,1,10)$, SLD is strictly negative while BKM, KMS, and Goldilocks are strictly positive.}
+\label{tab:goldilocks}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & SLD & WY & BKM & KMS & HARM & $f''(1)^*$ & $\kappa_*$ \\
+\midrule
+$N=3,\; H=(0,1,2)$ & $+0.79586$ & $+0.95510$ & $+1.00000$ & $+1.06579$ & $+0.93602$ & $-\tfrac{23}{66}$ & $+\tfrac{12}{11}$ \\
+$N=3,\; H=(0,1,4)$ & $+0.61428$ & $+0.79365$ & $+0.84795$ & $+0.94137$ & $+0.79903$ & $-0.37524$ & $+1.02135$ \\
+$N=3,\; H=(0,1,10)$ & $-0.17767$ & $+0.08780$ & $+0.17406$ & $+0.34141$ & $+0.08876$ & $-0.38338$ & $+0.58514$ \\
+$N=4,\; H=(0,1,2,3)$ & $+1.14826$ & $+1.34131$ & $+1.39160$ & $+1.45769$ & $+1.10085$ & $-0.30717$ & $+1.47265$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_jordan_healing_and_goldilocks.pdf}
+\caption{(a) Exact CPTP Jordan-anomaly cancellation in $N=3, H=\diag(0,1,2)$: both pure and thermal healed generators at $(w_{\mathrm{d}},w_\perp)=(\frac{1}{2},\frac{1}{2})$ maintain strictly positive BKM curvature for all $\Omega>0$, whereas detuning ($w_\perp=0.55$) triggers $O(|\Omega|)$ turnover and cone obstruction ($w_\perp=0$) collapses linearly. (b) Universal affine Petz curvature $\kappa_f(\infty)$ vs.\ $f''(1)\in[-\frac{1}{2},0]$ showing the exact rational Goldilocks maximum $(-\frac{23}{66},\frac{12}{11})$ in $N=3$, metric-sign separation at $H=\diag(0,1,10)$ ($\kappa_{\mathrm{SLD}}<0<\kappa_{\mathrm{BKM}}<\kappa_*$), and $N=4$ Harmonic-below-SLD inversion.}
+\label{fig:healing-goldilocks}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Left: exact $N=3$ second-order Landau transition of global MLSI at $\eta_c(3)=\frac{1}{9}$ ($\gamma=1$). Right: penalty-free orthogonal-slice separation constants $c_{\mathrm{rev}}(N-1)$ for $N\ge 3$ and resulting upper bounds at $\eta=0.5$ ($\alpha_{\mathrm{loc}}=0.75$).}
+\label{tab:mlsi}
+\small
+\begin{tabular}{@{}rrrrr@{\hspace{1.8em}}lrrr@{}}
+\toprule
+$\eta$ ($N=3$) & $\alpha_{\mathrm{loc}}$ & $\alpha_{\mathrm{glob}}$ & Deficit & $p_0^*$ & Dim.\ $N$ ($M=N-1$) & $c_{\mathrm{rev}}(M)$ & Slice UB ($\eta=\tfrac{1}{2}$) \\
+\midrule
+$0.00000$ & $1.000000$ & $0.980825$ & $0.019175$ & $0.25034$ & $N=3$ ($M=2$) & $1.00000000$ & $0.750000$ \\
+$0.04000$ & $0.980000$ & $0.971989$ & $0.008011$ & $0.27439$ & $N=4$ ($M=3$) & $0.96164915$ & $0.740412$ \\
+$0.08000$ & $0.960000$ & $0.958417$ & $0.001583$ & $0.30472$ & $N=5$ ($M=4$) & $0.90941278$ & $0.727353$ \\
+$0.10000$ & $0.950000$ & $0.949794$ & $0.000206$ & $0.32254$ & $N=6$ ($M=5$) & $0.86374162$ & $0.715935$ \\
+$\mathbf{1/9}$ & $\mathbf{0.944444}$ & $\mathbf{0.944444}$ & $\mathbf{0.000000}$ & $\mathbf{0.33333}$ & $N=8$ ($M=7$) & $0.79295553$ & $0.698239$ \\
+$0.50000$ & $0.750000$ & $0.750000$ & $0.000000$ & $0.33333$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_mixed_mlsi_phase_transition.pdf}
+\caption{(a) Exact three-regime mixed-target global MLSI phase diagram relative to the universal $N\ge 3$ local benchmark $\beta(\eta)=(1-\frac{\eta}{2})\gamma$: $\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}(\infty)/\beta(\eta)\ge 1$ for all $\eta\in[0,1]$ in $N=2$ ($\eta_c=0$, rising smoothly to $\frac{1}{\ln 2}\approx 1.443$ at $\eta=1$), undergoes a sharp transition to unity at $\eta_c(3)=\frac{1}{9}$ for $N=3$, and stays strictly below unity on $[0,1)$ for every $N\ge 4$ ($\eta_c(N)=1$). (b) Continuous second-order Landau bifurcation of the $N=3$ global minimizer spectrum $p^*(\eta)=(p_0^*,p_1^*,p_2^*)$ collapsing onto $(\frac{1}{3},\frac{1}{3},\frac{1}{3})$ at $\eta_c(3)=\frac{1}{9}$.}
+\label{fig:mlsi-phase}
+\end{figure}
+
+\subsection{Three-Layer Machine-Checked Verification Architecture}
+To guarantee complete mathematical reproducibility without relying on unverified floating-point heuristics, our MIT repository provides three independent verification layers (all executed in CI):
+\begin{enumerate}
+\item \textbf{Layer 1 — Standalone \texttt{Init}-only Lean~4.36.0 Formalization (\texttt{lean/CptpJordanHealingGoldilocksMlsi.lean}):} 32 substantive algebraic theorems compiled with \texttt{lean -DwarningAsError=true} (zero \texttt{sorry}, zero warnings, zero Mathlib, zero \texttt{Classical.choice}), mechanizing the exact cleared-denominator integer/rational cores of Theorems~\ref{thm:cptp-healing}--\ref{thm:stability}: thermal-invariant cancellation (Thms.~1--8), Petz second-order weights, the exact SOS Goldilocks bound~\eqref{eq:goldilocks-sos}, dyadic BKM spectrum, and Descartes-rule certification of $\kappa_*=\frac{12}{11}$ and~\eqref{eq:n3-ordering} (Thms.~9--16, 25--28, 31--32), the exact Landau quartic/sextic bifurcation at $\eta_c(3)=\frac{1}{9}$, strict convexity of $W_{\mathrm{sym}}$, and the $N\ge 4$ cubic witness~\eqref{eq:cubic-witness} (Thms.~17--24), and codimension-2 detuning (Thms.~29--30).
+\item \textbf{Layer 2 — AST-Audited Zero-Float Exact $\mathbb{Q}(i)$ Suite (\texttt{verify/verify\_zero\_float.py}):} 6 exact Gaussian-rational suites audited by Python's \texttt{ast} module (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, zero float literals/imports, \texttt{master\_sha256} \texttt{3b3421c1f561ce9c6987e017c71d746dc77be73614d433951b92864562e40b86}) certifying: (S1) full $N=2,3,4$ basis-free CPTP superoperators across 4 thermal regimes and cone obstruction; (S2) exact $8\times 8$ $C_0,C_1$ matrices, all 8 dyadic BKM eigenvalues, and exact Goldilocks inertia $(7,1,0)$ at $(-\frac{23}{66},\frac{12}{11})$; (S3) $N=3, H=\diag(0,1,10)$ metric-sign separation and $N=4$ $15\times 15$ Harmonic-below-SLD inversion; (S4) 540 graded rational interval boxes on $[\frac{1}{10},\frac{4}{5}]$ plus analytic tail $>250$ on $[\frac{4}{5},u_{\max})$ certifying $D(u)>0$, sub-local witness at $\eta=\frac{1}{10}$, and $N=4,5,6$ slice witnesses; (S5) finite-$\Omega=100$ exact $9\times 9\to 8\times 8$ SLD curvature contrast between healed ($>\frac{79}{100}$), detuned ($<\frac{70}{100}$), and cone-obstructed ($<-38$); and (S6) strict AST audit.
+\item \textbf{Layer 3 — Reproducible Numerical Benchmarks \& Figures (\texttt{scripts/reproduce\_numerics.py}, \texttt{scripts/generate\_figures.py}, \texttt{tests/test\_c30.py}):} Reproduces Tables~\ref{tab:healing}--\ref{tab:mlsi}, Figures~\ref{fig:healing-goldilocks}--\ref{fig:mlsi-phase}, and 6/6 \texttt{pytest} checks.
+\end{enumerate}
+
+% ============================================================================
+\section{Discussion and Open Directions}
+% ============================================================================
+
+Our results reveal two striking design principles for non-equilibrium quantum information geometry in $N\ge 3$:
+\begin{enumerate}
+\item \textbf{Counter-anisotropy as a general principle for positive curvature:} Contrary to the intuition that isotropic noise maximizes Ricci curvature, isotropic reset triggers catastrophic $-\Omega$ Jordan collapse in every $N\ge 3$, whereas deliberate dissipative anisotropy engineered to cancel the non-unital Jordan drift $+\frac{N}{4}\{Y,\cdot\}_0$ restores strictly positive curvature uniformly in $\Omega$. Extending this cancellation principle to non-unbiased Hamiltonians ($\diag_H(P)\neq\frac{1}{N}I_N$) and multi-partite tensor-product Lindbladians is a natural next step.
+\item \textbf{Non-monotone Petz metric selection and interior Goldilocks optima:} In $N\ge 3$, the classical five-metric hierarchy completely breaks down and even the \emph{sign} of asymptotic entropic Ricci curvature becomes metric-dependent (Theorem~\ref{thm:goldilocks}(3)). Whether optimal functional-inequality contraction rates for driven open systems are likewise governed by interior Petz metrics near $f''(1)\approx -\frac{1}{3}$ rather than BKM or Harmonic remains an exciting open question.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Petz1996} D.~Petz, \emph{Monotone metrics on matrix spaces}, Linear Algebra Appl.\ \textbf{244} (1996), 81--96.
+\bibitem{LesniewskiRuskai1999} A.~Lesniewski and M.~B.~Ruskai, \emph{Monotone Riemannian metrics and relative entropy on noncommutative probability spaces}, J.~Math.\ Phys.\ \textbf{40} (1999), 5702--5724.
+\bibitem{CarlenMaas2017} E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.~Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+\bibitem{CarlenMaas2020} E.~A.~Carlen and J.~Maas, \emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems}, J.~Stat.\ Phys.\ \textbf{178} (2020), 319--378.
+\bibitem{DattaRouze2020} N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+\bibitem{WirthZhang2023} M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Comm.\ Math.\ Phys.\ \textbf{401} (2023), 241--274.
+\bibitem{KastoryanoTemme2013} M.~J.~Kastoryano and K.~Temme, \emph{Quantum logarithmic Sobolev inequalities and rapid mixing}, J.~Math.\ Phys.\ \textbf{54} (2013), 052202.
+\bibitem{DiaconisSaloffCoste1996} P.~Diaconis and L.~Saloff-Coste, \emph{Logarithmic Sobolev inequalities for finite Markov chains}, Ann.\ Appl.\ Probab.\ \textbf{6} (1996), 695--750.
+\bibitem{MullerHermes2016} A.~M\"uller-Hermes, D.~Stilck~Fran\c{c}a, and M.~M.~Wolf, \emph{Relative entropy convergence for depolarizing channels}, J.~Math.\ Phys.\ \textbf{57} (2016), 022202.
+\bibitem{GaoRouze2022} L.~Gao and C.~Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), 183--238.
+\bibitem{BrannanGaoJunge2022} M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+\bibitem{Bhatia1997} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics \textbf{169}, Springer, New York, 1997.
+\bibitem{Lindblad1976} G.~Lindblad, \emph{On the generators of quantum dynamical semigroups}, Comm.\ Math.\ Phys.\ \textbf{48} (1976), 119--130.
+\bibitem{GKS1976} V.~Gorini, A.~Kossakowski, and E.~C.~G.~Sudarshan, \emph{Completely positive dynamical semigroups of $N$-level systems}, J.~Math.\ Phys.\ \textbf{17} (1976), 821--825.
+\bibitem{ErikssonC28} L.~Eriksson, \emph{Exact BKM entropic Ricci curvature for driven optical Bloch equations and chiral quantum diodes}, AIRR Research Record \texttt{ARR-2026-4DESMNGY8Z9ZTTED} (2026).
+\bibitem{ErikssonC29} L.~Eriksson, \emph{Universal Fr\'echet--Jordan equivariance, the sharp $N=2$ vs.\ $N\ge 3$ entropic curvature dichotomy, Petz monotone-metric classification, and exact $N$-dimensional global MLSI phase transition for driven Lindblad semigroups}, AIRR Research Record \texttt{ARR-2026-2D3BHGCZF59WRBFZ} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,90 @@
+{
+  "master_sha256": "3b3421c1f561ce9c6987e017c71d746dc77be73614d433951b92864562e40b86",
+  "record_id": "ARR-2026-3DZBMDE76W9P1ADE",
+  "suite1_cptp_jordan_healing_and_obstruction": {
+    "dimensions": [
+      {
+        "N": 2,
+        "all_4_thermal_regimes_isotropic": true,
+        "cone_obstruction_certified": false
+      },
+      {
+        "N": 3,
+        "all_4_thermal_regimes_isotropic": true,
+        "cone_obstruction_certified": true
+      },
+      {
+        "N": 4,
+        "all_4_thermal_regimes_isotropic": true,
+        "cone_obstruction_certified": true
+      }
+    ]
+  },
+  "suite2_n3_affine_petz_and_goldilocks": {
+    "BKM_exact_dyadic_spec_8_of_8": [
+      "1",
+      "5/4",
+      "5/4",
+      "11/8",
+      "13/8",
+      "13/8",
+      "13/8",
+      "9/4"
+    ],
+    "Goldilocks_f2_exact": "-23/66",
+    "Goldilocks_kappa_exact": "12/11",
+    "H": [
+      "0",
+      "1",
+      "2"
+    ],
+    "N": 3,
+    "Tr_C0": "12",
+    "Tr_C1": "0",
+    "complete_five_metric_reversal_certified": true
+  },
+  "suite3_n3_sign_separation_and_n4_inversion": {
+    "N3_H0110_BKM_gt_17_100": true,
+    "N3_H0110_Goldilocks_gt_58_100": true,
+    "N3_H0110_KMS_gt_34_100": true,
+    "N3_H0110_SLD_lt_minus_17_100": true,
+    "N4_Tr_C0": "30",
+    "N4_Tr_C1": "0",
+    "N4_full_inversion_HARM_lt_SLD_lt_WY_lt_BKM_lt_KMS_lt_Gold": true
+  },
+  "suite4_n3_global_mlsi_critical_eta_1_9": {
+    "D_u_certified_positive_540_graded_boxes_on_010_080": true,
+    "D_u_tail_certified_gt_250_on_080_umax": true,
+    "N3_sublocal_witness_at_eta_1_10_certified": true,
+    "N4_N5_N6_penalty_free_slice_separation_certified": [
+      {
+        "Dr_minus_Df_ub_lt_0": true,
+        "M": 3,
+        "N": 4
+      },
+      {
+        "Dr_minus_Df_ub_lt_0": true,
+        "M": 4,
+        "N": 5
+      },
+      {
+        "Dr_minus_Df_ub_lt_0": true,
+        "M": 5,
+        "N": 6
+      }
+    ]
+  },
+  "suite5_finite_omega_healing_and_detuning": {
+    "Om": "100",
+    "cone_obstructed_kappa_SLD_lt_minus_38": true,
+    "detuned_wp_51_100_kappa_SLD_lt_70_100": true,
+    "healed_kappa_SLD_in_79_80_over_100": true
+  },
+  "suite6_ast_audit": {
+    "float_consts": 0,
+    "forbidden_calls": 0,
+    "forbidden_imports": 0,
+    "source_sha256": "4c5aab0972344fd615dcfaa0eb2a96001b1cff3b639d3e84c98227aa560858ab",
+    "status": "ZERO_FLOAT_AST_CLEAN"
+  }
+}
